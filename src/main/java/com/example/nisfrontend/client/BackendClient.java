@@ -4,7 +4,10 @@ import com.example.nisfrontend.dto.response.PageResponse;
 import com.example.nisfrontend.dto.response.SiteResponse;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.stereotype.Component;
+import org.springframework.web.client.HttpClientErrorException;
 import org.springframework.web.client.RestClient;
+
+import java.nio.charset.StandardCharsets;
 
 @Component
 public class BackendClient {
@@ -20,5 +23,18 @@ public class BackendClient {
                 .uri("/api/v1/sites?page={page}&size={size}", page, size)
                 .retrieve()
                 .body(new ParameterizedTypeReference<PageResponse<SiteResponse>>() {});
+    }
+
+    public boolean checkCredentials(String username, String password) {
+        try {
+            restClient.get()
+                    .uri("/api/v1/sites?size=1")
+                    .headers(h -> h.setBasicAuth(username, password, StandardCharsets.UTF_8))
+                    .retrieve()
+                    .toBodilessEntity();
+            return true;
+        } catch (HttpClientErrorException.Unauthorized e) {
+            return false;
+        }
     }
 }
