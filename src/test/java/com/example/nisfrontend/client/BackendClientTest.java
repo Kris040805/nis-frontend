@@ -95,7 +95,7 @@ class BackendClientTest {
                         {"items":[],"page":0,"size":10,"totalElements":0,"totalPages":0}
                         """, MediaType.APPLICATION_JSON));
 
-        PageResponse<SiteResponse> page = client.getSites(0, 10);
+        PageResponse<SiteResponse> page = client.getSites(0, 10, null, null);
 
         assertThat(page.items()).isEmpty();
         assertThat(page.totalPages()).isZero();
@@ -110,7 +110,7 @@ class BackendClientTest {
                         {"items":[],"page":0,"size":10,"totalElements":0,"totalPages":0}
                         """, MediaType.APPLICATION_JSON));
 
-        client.getSites(0, 10);
+        client.getSites(0, 10, null, null);
 
         server.verify();
     }
