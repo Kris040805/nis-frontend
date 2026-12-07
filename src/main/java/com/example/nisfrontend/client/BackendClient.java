@@ -18,9 +18,20 @@ public class BackendClient {
         this.restClient = backendRestClient;
     }
 
-    public PageResponse<SiteResponse> getSites(int page, int size) {
+    public PageResponse<SiteResponse> getSites(int page, int size, String status, String city) {
         return restClient.get()
-                .uri("/api/v1/sites?page={page}&size={size}", page, size)
+                .uri(uriBuilder -> {
+                    uriBuilder.path("/api/v1/sites")
+                            .queryParam("page", page)
+                            .queryParam("size", size);
+                    if (status != null) {
+                        uriBuilder.queryParam("status", status);
+                    }
+                    if (city != null) {
+                        uriBuilder.queryParam("city", city);
+                    }
+                    return uriBuilder.build();
+                })
                 .retrieve()
                 .body(new ParameterizedTypeReference<PageResponse<SiteResponse>>() {});
     }
