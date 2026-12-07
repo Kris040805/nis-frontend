@@ -19,7 +19,9 @@ public class SecurityConfig {
                         .defaultSuccessUrl("/sites", true)
                         .failureUrl("/login?error"))
                 .logout(logout -> logout
-                        .logoutSuccessUrl("/login?logout"));
+                        .logoutSuccessUrl("/login?logout")
+                        .invalidateHttpSession(true)
+                        .deleteCookies("JSESSIONID"));
 
         return http.build();
     }
