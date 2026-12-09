@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>NIS - Sites</title>
+</head>
+
+<body>
+
+<form th:action="@{/logout}" method="post">
+    <button type="submit">Logout</button>
+</form>
+
+<h1>Network Sites</h1>
+
+<form th:action="@{/sites}" method="get">
+    <label for="status">Status</label>
+    <select id="status" name="status">
+        <option value="" th:selected="${status == null or status == ''}">All</option>
+        <option value="ACTIVE" th:selected="${status == 'ACTIVE'}">ACTIVE</option>
+        <option value="PLANNED" th:selected="${status == 'PLANNED'}">PLANNED</option>
+        <option value="DECOMMISSIONED" th:selected="${status == 'DECOMMISSIONED'}">DECOMMISSIONED</option>
+    </select>
+
+    <label for="city">City</label>
+    <input type="text" id="city" name="city" th:value="${city}">
+
+    <button type="submit">Filter</button>
+    <a th:href="@{/sites}">Reset</a>
+</form>
+
+<p th:if="${#lists.isEmpty(sitesPage.items)}">No sites found.</p>
+
+<table th:unless="${#lists.isEmpty(sitesPage.items)}" border="1">
+    <thead>
+    <tr>
+        <th>Site Code</th>
+        <th>Name</th>
+        <th>City</th>
+        <th>Address</th>
+        <th>Status</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="site : ${sitesPage.items}">
+        <td th:text="${site.siteCode}">CODE</td>
+        <td th:text="${site.name}">Name</td>
+        <td th:text="${site.city}">City</td>
+        <td th:text="${site.address}">Address</td>
+        <td th:text="${site.status}">STATUS</td>
+    </tr>
+    </tbody>
+</table>
+
+<nav th:if="${sitesPage.totalPages > 1}">
+    <a th:if="${sitesPage.page > 0}" th:href="@{/sites(page=${sitesPage.page - 1}, status=${status}, city=${city})}">&laquo; Previous</a>
+
+    <span th:text="${'Page ' + (sitesPage.page + 1) + ' of ' + sitesPage.totalPages}">Page 1 of 1</span>
+
+    <a th:if="${sitesPage.page + 1 < sitesPage.totalPages}" th:href="@{/sites(page=${sitesPage.page + 1}, status=${status}, city=${city})}">Next &raquo;</a>
+</nav>
+
+<p th:text="'Total sites: ' + ${sitesPage.totalElements}">Total sites: 0</p>
+</body>
+
+</html>
