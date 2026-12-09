@@ -8,6 +8,10 @@
 
 <body>
 
+<form th:action="@{/logout}" method="post">
+    <button type="submit">Logout</button>
+</form>
+
 <h1>Network Sites</h1>
 
 <form th:action="@{/sites}" method="get">
