@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>NIS - Site Dashboard</title>
+</head>
+<body>
+
+<p><a th:href="@{/sites}">&laquo; Back to sites</a></p>
+
+<h1 th:text="${dashboard.site.name}">Site name</h1>
+
+<ul>
+    <li>Site Code: <span th:text="${dashboard.site.siteCode}">CODE</span></li>
+    <li>City: <span th:text="${dashboard.site.city}">City</span></li>
+    <li>Address: <span th:text="${dashboard.site.address}">Address</span></li>
+    <li>Status: <span th:text="${dashboard.site.status}">STATUS</span></li>
+</ul>
+
+<h2>Equipment</h2>
+
+<p th:if="${#lists.isEmpty(dashboard.routers)}">No routers at this site.</p>
+
+<details th:each="router : ${dashboard.routers}" open>
+    <summary>
+        Router <span th:text="${router.hostname}">hostname</span>
+        (<span th:text="${router.vendor + ' ' + router.model}">vendor model</span>)
+        - <span th:text="${router.status}">STATUS</span>
+    </summary>
+    <p>
+        Management IP: <span th:text="${router.managementIp}">0.0.0.0</span> |
+        Software: <span th:text="${router.softwareVersion}">version</span> |
+        Serial: <span th:text="${router.serialNumber}">serial</span>
+    </p>
+
+    <p th:if="${#lists.isEmpty(router.shelves)}">No shelves.</p>
+
+    <details th:each="shelf : ${router.shelves}" open>
+        <summary>
+            Shelf <span th:text="${shelf.shelfNumber}">1</span>
+            (<span th:text="${shelf.shelfType}">type</span>,
+            <span th:text="${shelf.totalSlots}">0</span> slots)
+            - <span th:text="${shelf.status}">STATUS</span>
+        </summary>
+
+        <p th:if="${#lists.isEmpty(shelf.slots)}">No slots.</p>
+
+        <ul>
+            <li th:each="slot : ${shelf.slots}">
+                Slot <span th:text="${slot.slotNumber}">1</span>
+                (<span th:text="${slot.slotType}">type</span>)
+                - <span th:text="${slot.status}">STATUS</span>:
+                <span th:if="${slot.card == null}">No card</span>
+                <span th:if="${slot.card != null}">
+                    Card <span th:text="${slot.card.cardType}">type</span>,
+                    part <span th:text="${slot.card.partNumber}">part</span>,
+                    serial <span th:text="${slot.card.serialNumber}">serial</span>,
+                    <span th:text="${slot.card.portCount}">0</span> ports,
+                    rev <span th:text="${slot.card.hardwareRevision}">rev</span>,
+                    <span th:text="${slot.card.status}">STATUS</span>
+                </span>
+            </li>
+        </ul>
+
+    </details>
+
+
+</details>
+
+
+</body>
+</html>
