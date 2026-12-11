@@ -1,0 +1,50 @@
+:root {
+    --nis-red: #c8102e;
+    --nis-red-dark: #a00d25;
+    --nis-black: #111111;
+}
+
+.nis-navbar {
+    background-color: var(--nis-red-dark);
+    border-bottom: 3px solid var(--nis-black);
+}
+
+.nis-thead th {
+    background-color: var(--nis-black);
+    color: #fff;
+    border-bottom: 3px solid var(--nis-red);
+}
+
+a {
+    color: var(--nis-red);
+}
+
+a:hover {
+    color: var(--nis-red-dark);
+}
+
+.btn-primary {
+    --bs-btn-bg: var(--nis-red);
+    --bs-btn-border-color: var(--nis-red);
+    --bs-btn-hover-bg: var(--nis-red-dark);
+    --bs-btn-hover-border-color: var(--nis-red-dark);
+    --bs-btn-active-bg: var(--nis-red-dark);
+    --bs-btn-active-border-color: var(--nis-red-dark);
+    --bs-btn-disabled-bg: var(--nis-red);
+    --bs-btn-disabled-border-color: var(--nis-red);
+}
+
+.btn-outline-primary {
+    --bs-btn-color: var(--nis-red);
+    --bs-btn-border-color: var(--nis-red);
+    --bs-btn-hover-bg: var(--nis-red);
+    --bs-btn-hover-border-color: var(--nis-red);
+    --bs-btn-active-bg: var(--nis-red-dark);
+    --bs-btn-active-border-color: var(--nis-red-dark);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--nis-red);
+    box-shadow: 0 0 0 0.25rem rgba(200, 16, 46, 0.25);
+}
