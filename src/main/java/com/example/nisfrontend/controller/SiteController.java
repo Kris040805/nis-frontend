@@ -26,5 +26,10 @@ public class SiteController {
         model.addAttribute("city", city);
         return "sites";
     }
+
+    @GetMapping("/")
+    public String root() {
+        return "redirect:/sites";
+    }
 }
 
