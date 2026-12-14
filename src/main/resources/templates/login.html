@@ -1,30 +1,31 @@
 <!DOCTYPE html>
-<html lang="bg" xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('NIS - Login')}"></head>
+<body class="bg-light">
+<div class="container">
+    <div class="row justify-content-center mt-5">
+        <div class="col-11 col-sm-8 col-md-6 col-lg-4">
+            <div class="card shadow-sm">
+                <div class="card-header nis-navbar text-white text-center fs-4 fw-bold">NIS</div>
+                <div class="card-body">
+                    <div th:if="${param.error}" class="alert alert-danger">Invalid username or password.</div>
+                    <div th:if="${param.logout}" class="alert alert-success">You have been logged out.</div>
 
-<head>
-    <meta charset="UTF-8">
-    <title>NIS - login</title>
-</head>
-
-<body>
-
-<h1>NIS Frontend</h1>
-
-<p th:if="${param.error}">Invalid username or password.</p>
-<p th:if="${param.logout}">You logged out successfully.</p>
-
-<form th:action="@{/login}" method="post">
-    <div>
-        <label for="username">Username</label>
-        <input type="text" id="username" name="username" required autofocus>
+                    <form th:action="@{/login}" method="post">
+                        <div class="mb-3">
+                            <label for="username" class="form-label">Username</label>
+                            <input type="text" id="username" name="username" class="form-control" required autofocus>
+                        </div>
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password" id="password" name="password" class="form-control" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Login</button>
+                    </form>
+                </div>
+            </div>
+        </div>
     </div>
-    <div>
-        <label for="password">Password</label>
-        <input type="password" id="password" name="password" required>
-    </div>
-    <button type="submit">Login</button>
-</form>
-
+</div>
 </body>
-
 </html>

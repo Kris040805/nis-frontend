@@ -1,72 +1,86 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>NIS - Site Dashboard</title>
-</head>
+<head th:replace="~{fragments/layout :: head('NIS - Site Dashboard')}"></head>
 <body>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
 
-<p><a th:href="@{/sites}">&laquo; Back to sites</a></p>
+<div class="container pb-4">
+    <a th:href="@{/sites}" class="btn btn-outline-primary btn-sm mb-3">&laquo; Back to sites</a>
 
-<h1 th:text="${dashboard.site.name}">Site name</h1>
+    <div class="card mb-4">
+        <div class="card-header">
+            <span class="fs-4 fw-bold" th:text="${dashboard.site.name}">Site name</span>
+            <span class="ms-2" th:replace="~{fragments/layout :: statusBadge(${dashboard.site.status})}"></span>
+        </div>
+        <div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-3">Site Code</dt>
+                <dd class="col-sm-9" th:text="${dashboard.site.siteCode}">CODE</dd>
+                <dt class="col-sm-3">City</dt>
+                <dd class="col-sm-9" th:text="${dashboard.site.city}">City</dd>
+                <dt class="col-sm-3">Address</dt>
+                <dd class="col-sm-9 mb-0" th:text="${dashboard.site.address}">Address</dd>
+            </dl>
+        </div>
+    </div>
 
-<ul>
-    <li>Site Code: <span th:text="${dashboard.site.siteCode}">CODE</span></li>
-    <li>City: <span th:text="${dashboard.site.city}">City</span></li>
-    <li>Address: <span th:text="${dashboard.site.address}">Address</span></li>
-    <li>Status: <span th:text="${dashboard.site.status}">STATUS</span></li>
-</ul>
+    <h2 class="h4 mb-3">Equipment</h2>
 
-<h2>Equipment</h2>
+    <div th:if="${#lists.isEmpty(dashboard.routers)}" class="alert alert-info">No routers at this site.</div>
 
-<p th:if="${#lists.isEmpty(dashboard.routers)}">No routers at this site.</p>
-
-<details th:each="router : ${dashboard.routers}" open>
-    <summary>
-        Router <span th:text="${router.hostname}">hostname</span>
-        (<span th:text="${router.vendor + ' ' + router.model}">vendor model</span>)
-        - <span th:text="${router.status}">STATUS</span>
-    </summary>
-    <p>
-        Management IP: <span th:text="${router.managementIp}">0.0.0.0</span> |
-        Software: <span th:text="${router.softwareVersion}">version</span> |
-        Serial: <span th:text="${router.serialNumber}">serial</span>
-    </p>
-
-    <p th:if="${#lists.isEmpty(router.shelves)}">No shelves.</p>
-
-    <details th:each="shelf : ${router.shelves}" open>
-        <summary>
-            Shelf <span th:text="${shelf.shelfNumber}">1</span>
-            (<span th:text="${shelf.shelfType}">type</span>,
-            <span th:text="${shelf.totalSlots}">0</span> slots)
-            - <span th:text="${shelf.status}">STATUS</span>
+    <details th:each="router : ${dashboard.routers}" class="card mb-3" open>
+        <summary class="card-header">
+            <strong>Router <span th:text="${router.hostname}">hostname</span></strong>
+            <span class="text-muted" th:text="${'(' + router.vendor + ' ' + router.model + ')'}">(vendor model)</span>
+            <span class="ms-2" th:replace="~{fragments/layout :: statusBadge(${router.status})}"></span>
         </summary>
+        <div class="card-body">
+            <p class="text-muted small">
+                Management IP: <span th:text="${router.managementIp}">0.0.0.0</span> |
+                Software: <span th:text="${router.softwareVersion}">version</span> |
+                Serial: <span th:text="${router.serialNumber}">serial</span>
+            </p>
 
-        <p th:if="${#lists.isEmpty(shelf.slots)}">No slots.</p>
+            <div th:if="${#lists.isEmpty(router.shelves)}" class="alert alert-secondary mb-0">No shelves.</div>
 
-        <ul>
-            <li th:each="slot : ${shelf.slots}">
-                Slot <span th:text="${slot.slotNumber}">1</span>
-                (<span th:text="${slot.slotType}">type</span>)
-                - <span th:text="${slot.status}">STATUS</span>:
-                <span th:if="${slot.card == null}">No card</span>
-                <span th:if="${slot.card != null}">
-                    Card <span th:text="${slot.card.cardType}">type</span>,
-                    part <span th:text="${slot.card.partNumber}">part</span>,
-                    serial <span th:text="${slot.card.serialNumber}">serial</span>,
-                    <span th:text="${slot.card.portCount}">0</span> ports,
-                    rev <span th:text="${slot.card.hardwareRevision}">rev</span>,
-                    <span th:text="${slot.card.status}">STATUS</span>
-                </span>
-            </li>
-        </ul>
+            <details th:each="shelf : ${router.shelves}" class="border rounded p-2 mb-2" open>
+                <summary>
+                    <strong>Shelf <span th:text="${shelf.shelfNumber}">1</span></strong>
+                    <span class="text-muted" th:text="${'(' + shelf.shelfType + ', ' + shelf.totalSlots + ' slots)'}">(type, 0 slots)</span>
+                    <span class="ms-2" th:replace="~{fragments/layout :: statusBadge(${shelf.status})}"></span>
+                </summary>
 
+                <div th:if="${#lists.isEmpty(shelf.slots)}" class="text-muted mt-2">No slots.</div>
+
+                <table th:unless="${#lists.isEmpty(shelf.slots)}" class="table table-sm align-middle mt-2 mb-0">
+                    <thead>
+                    <tr>
+                        <th>Slot</th>
+                        <th>Type</th>
+                        <th>Status</th>
+                        <th>Card</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="slot : ${shelf.slots}">
+                        <td th:text="${slot.slotNumber}">1</td>
+                        <td th:text="${slot.slotType}">LINE</td>
+                        <td><span th:replace="~{fragments/layout :: statusBadge(${slot.status})}"></span></td>
+                        <td>
+                            <span th:if="${slot.card == null}" class="text-muted">No card</span>
+                            <span th:if="${slot.card != null}">
+                                <strong th:text="${slot.card.cardType}">type</strong>
+                                <span class="text-muted small"
+                                      th:text="${'PN ' + slot.card.partNumber + ' | SN ' + slot.card.serialNumber + ' | ' + slot.card.portCount + ' ports | rev ' + slot.card.hardwareRevision}">details</span>
+                                <span class="ms-1" th:replace="~{fragments/layout :: statusBadge(${slot.card.status})}"></span>
+                            </span>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </details>
+        </div>
     </details>
-
-
-</details>
-
-
+</div>
 </body>
 </html>
