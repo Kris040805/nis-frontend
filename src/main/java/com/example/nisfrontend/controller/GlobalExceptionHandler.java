@@ -22,7 +22,7 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(HttpClientErrorException.NotFound.class)
     public String handleNotFound(HttpServletResponse response, Model model) {
         return errorPage(response,model, HttpStatus.NOT_FOUND,
-                "The request item was not found.");
+                "The requested item was not found.");
     }
 
     @ExceptionHandler(ResourceAccessException.class)
