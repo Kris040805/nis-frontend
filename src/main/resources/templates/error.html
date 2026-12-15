@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head th:replace="~{fragments/layout :: head('NIS - Error')}"></head>
+
+<body>
+
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
+
+<div class="container">
+    <div class="alert alert-danger">
+        <h1 class="h4" th:text="|${status} ${error}|">404 Not Found</h1>
+        <p class="mb-0" th:if="${!#strings.isEmpty(message)}" th:text="${message}">Message</p>
+        <p class="mb-0" th:if="${#strings.isEmpty(message)}">Something went wrong. Please try again.</p>
+    </div>
+    <a th:href="@{/sites}" class="btn btn-primary">Back to sites</a>
+</div>
+
+</body>
+
+
+</html>

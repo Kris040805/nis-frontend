@@ -10,6 +10,8 @@
                 <div class="card-body">
                     <div th:if="${param.error}" class="alert alert-danger">Invalid username or password.</div>
                     <div th:if="${param.logout}" class="alert alert-success">You have been logged out.</div>
+                    <div th:if="${param.expired}" class="alert alert-warning">Your session is no longer valid. Please log in again.</div>
+                    <div th:if="${param.unavailable}" class="alert alert-danger">The backend service is not available. Please try again later.</div>
 
                     <form th:action="@{/login}" method="post">
                         <div class="mb-3">
