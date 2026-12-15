@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 
 @Controller
 public class SiteController {
-    private static final int PAGE_SIZE = 1;
+    private static final int PAGE_SIZE = 10;
 
     private final SiteService siteService;
 

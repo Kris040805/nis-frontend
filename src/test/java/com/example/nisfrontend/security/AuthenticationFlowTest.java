@@ -10,6 +10,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.mock.web.MockHttpSession;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.web.client.ResourceAccessException;
 
 import static org.mockito.Mockito.when;
 import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestBuilders.formLogin;
@@ -92,4 +93,16 @@ class AuthenticationFlowTest {
                 .andExpect(status().is3xxRedirection())
                 .andExpect(redirectedUrl("http://localhost/login"));
     }
+
+    @Test
+    void login_whenBackendUnavailable_redirectsToUnavailableMessage() throws Exception {
+        when(backendClient.checkCredentials("ivan", "secret"))
+                .thenThrow(new ResourceAccessException("Connection refused"));
+
+        mockMvc.perform(formLogin().user("ivan").password("secret"))
+                .andExpect(status().is3xxRedirection())
+                .andExpect(redirectedUrl("/login?unavailable"))
+                .andExpect(unauthenticated());
+    }
+
 }
